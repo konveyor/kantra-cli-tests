@@ -27,12 +27,12 @@ runs:
   - uses: actions/setup-java@v4
     with:
       distribution: 'microsoft'
-      java-version: '21'
+      java-version: '25'
   - uses: actions/setup-python@v5
     with:
       python-version: '3.12'
   - name: Setup Homebrew
-    uses: Homebrew/actions/setup-homebrew@master
+    uses: Homebrew/actions/setup-homebrew@2026.11.30.1
   - name: Install required tools
     shell: bash
     run: |
