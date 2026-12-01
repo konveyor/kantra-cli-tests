@@ -106,6 +106,11 @@ def test_gradle_analysis_custom_rule():
     verify_triggered_rules(report_data, ['serializable-test-rule-jmh-gradle'])
 
 
+# Temporary: fork PR CI has no Maven token, so dependency:tree 401s on config-utils.
+@pytest.mark.skipif(
+    os.environ.get("CI") == "true",
+    reason="Temporarily skipped in CI until GitHub Packages credentials are available",
+)
 def test_dependency_rule_analysis(analysis_data):
     application_data = analysis_data['tackle-testapp-project']
     settings_template = os.path.join(get_project_path(), 'data', 'xml', 'tackle-testapp-public-settings.xml')
